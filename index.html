@@ -60,3 +60,540 @@
     header {
       position: sticky;
       top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-actions a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* 个人简介横幅 */
+    .hero {
+      padding: 52px 0 32px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* 搜索与筛选 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .tag-btn.active,
+    .tag-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* 文章列表 */
+    .posts {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .post-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .post-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .post-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    /* 文章详情弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .modal-body p {
+      margin-bottom: 14px;
+    }
+
+    .modal-body pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    /* 关于与页脚 */
+    .about {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .about h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>我的数字花园</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#posts">文章</a>
+        <a href="#about">关于</a>
+        <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-badge">GitHub Pages Demo</span>
+        <h1>你好，欢迎来到我的个人博客 👋</h1>
+        <p>
+          这是一个纯 HTML / CSS / JavaScript 编写的单文件演示网页。你可以直接将它命名为
+          <code>index.html</code> 上传到 <code>你的用户名.github.io</code> 仓库，立即拥有一个支持深色模式、标签筛选与文章阅读的个人站点。
+        </p>
+      </div>
+    </section>
+
+    <section id="posts">
+      <div class="toolbar">
+        <div class="tags" id="tagContainer">
+          <button class="tag-btn active" data-tag="全部">全部</button>
+          <button class="tag-btn" data-tag="建站指南">建站指南</button>
+          <button class="tag-btn" data-tag="前端笔记">前端笔记</button>
+          <button class="tag-btn" data-tag="随笔">随笔</button>
+        </div>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜索文章标题或内容..."
+          aria-label="搜索文章"
+        />
+      </div>
+
+      <div class="posts" id="postList"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h3>关于本演示</h3>
+      <p>
+        本页面无任何外部依赖，响应式适配桌面与移动端。后续如果需要写更多文章，只需在页面底部的
+        <code>posts</code> 数据数组中添加条目，或升级为 Hugo / Hexo / Astro 等静态站点生成器。
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 我的数字花园 · Hosted on GitHub Pages
+    </div>
+  </footer>
+
+  <!-- 文章阅读弹窗 -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="post-meta" id="modalMeta"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="close-btn" id="closeModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const posts = [
+      {
+        id: 1,
+        title: "5 分钟用 GitHub Pages 上线你的第一个博客",
+        date: "2026-12-29",
+        tag: "建站指南",
+        summary: "无需服务器和复杂配置，只需一个名为 username.github.io 的仓库和一份 index.html，即可免费发布个人网页。",
+        content: [
+          "GitHub Pages 是 GitHub 提供的免费静态网站托管服务，非常适合用于个人博客、项目文档和作品集展示。",
+          "核心步骤只有三步：1. 创建名为 你的用户名.github.io 的公开仓库；2. 上传本演示文件 index.html；3. 在仓库 Settings -> Pages 中确认开启从 main 分支部署。",
+          "几分钟后访问 https://你的用户名.github.io 即可看到页面生效。"
+        ],
+        code: "git init\ngit add index.html\ngit commit -m \"init: first blog page\"\ngit branch -M main\ngit push -u origin main"
+      },
+      {
+        id: 2,
+        title: "为什么静态博客依然值得拥有？",
+        date: "2026-12-20",
+        tag: "随笔",
+        summary: "在各种社交平台算法推荐盛行的今天，拥有一个完全属于自己的域名和静态站点，是沉淀长期思考的好方式。",
+        content: [
+          "静态网站没有数据库维护负担，加载速度极快，几乎不存在安全漏洞，而且所有内容都以纯文本格式掌握在自己手中。",
+          "无论是记录技术踩坑、整理读书笔记，还是展示个人作品，一个简洁清爽的博客都能成为你在线上的长期名片。"
+        ]
+      },
+      {
+        id: 3,
+        title: "使用 CSS 变量轻松实现深色模式切换",
+        date: "2026-12-12",
+        tag: "前端笔记",
+        summary: "通过 :root 和 [data-theme='dark'] 定义两套语义化颜色变量，几行 JavaScript 就能完成主题切换并持久化保存。",
+        content: [
+          "在现代 CSS 中，我们不需要为深色模式重写所有组件的样式，只需要把背景色、文字色、边框色抽离为 CSS 自定义属性。",
+          "当用户点击右上角切换按钮时，更新 html 标签上的 data-theme 属性，并写入 localStorage，下次刷新页面也能保持用户的偏好。"
+        ],
+        code: "document.documentElement.setAttribute('data-theme', 'dark');\nlocalStorage.setItem('theme', 'dark');"
+      }
+    ];
+
+    const postListEl = document.getElementById("postList");
+    const tagContainerEl = document.getElementById("tagContainer");
+    const searchInputEl = document.getElementById("searchInput");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModal");
+    const themeToggleBtn = document.getElementById("themeToggle");
+
+    let activeTag = "全部";
+    let keyword = "";
+
+    // 初始化主题
+    const savedTheme = localStorage.getItem("blog-theme") || "light";
+    applyTheme(savedTheme);
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "浅色模式" : "深色模式";
+      localStorage.setItem("blog-theme", theme);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // 渲染文章列表
+    function renderPosts() {
+      const filtered = posts.filter((post) => {
+        const matchTag = activeTag === "全部" || post.tag === activeTag;
+        const q = keyword.trim().toLowerCase();
+        const matchKeyword =
+          !q ||
+          post.title.toLowerCase().includes(q) ||
+          post.summary.toLowerCase().includes(q) ||
+          post.tag.toLowerCase().includes(q);
+        return matchTag && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        postListEl.innerHTML = '<div class="empty-state">没有找到匹配的文章，试试更换关键词或分类。</div>';
+        return;
+      }
+
+      postListEl.innerHTML = filtered
+        .map(
+          (post) => `
+          <article class="post-card" data-id="${post.id}">
+            <div class="post-meta">
+              <span class="post-tag">${post.tag}</span>
+              <span>${post.date}</span>
+            </div>
+            <h2>${post.title}</h2>
+            <p>${post.summary}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // 标签筛选
+    tagContainerEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tag-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tag-btn").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      activeTag = btn.dataset.tag;
+      renderPosts();
+    });
+
+    // 搜索过滤
+    searchInputEl.addEventListener("input", (e) => {
+      keyword = e.target.value;
+      renderPosts();
+    });
+
+    // 打开文章弹窗
+    postListEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".post-card");
+      if (!card) return;
+      const post = posts.find((p) => p.id === Number(card.dataset.id));
+      if (!post) return;
+
+      modalMeta.innerHTML = `<span class="post-tag">${post.tag}</span><span>${post.date}</span>`;
+      modalTitle.textContent = post.title;
+
+      let bodyHtml = post.content.map((p) => `<p>${p}</p>`).join("");
+      if (post.code) {
+        bodyHtml += `<pre><code>${post.code}</code></pre>`;
+      }
+      modalBody.innerHTML = bodyHtml;
+      modalBackdrop.classList.add("open");
+    });
+
+    // 关闭弹窗
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderPosts();
+  </script>
+</body>
+</html>
